@@ -54,10 +54,12 @@ function normalizeState(raw) {
   if (!s.domains.some((d) => d.value === s.defaultDomain)) {
     s.defaultDomain = s.domains[0]?.value || "";
   }
-  s.siteOverrides = (s.siteOverrides && typeof s.siteOverrides === "object") ? s.siteOverrides : {};
+  s.siteOverrides = s.siteOverrides && typeof s.siteOverrides === "object" ? s.siteOverrides : {};
   s.history = Array.isArray(s.history) ? s.history : [];
-  s.historyMax = Number.isFinite(s.historyMax) ? Math.max(0, Math.floor(s.historyMax)) : DEFAULT_HISTORY_MAX;
-  s.counters = (s.counters && typeof s.counters === "object") ? s.counters : {};
+  s.historyMax = Number.isFinite(s.historyMax)
+    ? Math.max(0, Math.floor(s.historyMax))
+    : DEFAULT_HISTORY_MAX;
+  s.counters = s.counters && typeof s.counters === "object" ? s.counters : {};
   s.schemaVersion = SCHEMA_VERSION;
   return s;
 }
@@ -160,7 +162,11 @@ export async function clearHistory() {
 // Export / import. We export the full state but strip nothing — let the user
 // see what they're moving between machines.
 export function serializeState(state) {
-  return JSON.stringify({ ...normalizeState(state), exportedAt: new Date().toISOString() }, null, 2);
+  return JSON.stringify(
+    { ...normalizeState(state), exportedAt: new Date().toISOString() },
+    null,
+    2,
+  );
 }
 
 export async function importStateFromJSON(jsonText) {

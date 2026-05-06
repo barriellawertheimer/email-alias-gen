@@ -143,8 +143,13 @@ export function showAliasOverlay({ generated, reuse }) {
   shadow.appendChild(box);
   document.documentElement.appendChild(host);
 
-  function teardown() { host.remove(); document.removeEventListener("keydown", onKey, true); }
-  function onKey(e) { if (e.key === "Escape") teardown(); }
+  function teardown() {
+    host.remove();
+    document.removeEventListener("keydown", onKey, true);
+  }
+  function onKey(e) {
+    if (e.key === "Escape") teardown();
+  }
   document.addEventListener("keydown", onKey, true);
 
   function fillField(email) {

@@ -1,152 +1,331 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Email Alias Generator &mdash; Settings</title>
-<style>
-  :root {
-    --bg: #ffffff;
-    --fg: #222;
-    --muted: #666;
-    --subtle: #f5f5f7;
-    --border: #ccc;
-    --border-soft: #e0e0e0;
-    --accent: #1a73e8;
-    --accent-hover: #1666c8;
-    --success: #137333;
-    --success-bg: #e6f4ea;
-    --error: #c5221f;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1f1f1f;
-      --fg: #e8eaed;
-      --muted: #9aa0a6;
-      --subtle: #2a2a2a;
-      --border: #444;
-      --border-soft: #333;
-      --accent: #8ab4f8;
-      --accent-hover: #aecbfa;
-      --success: #81c995;
-      --success-bg: #1e3a24;
-      --error: #f28b82;
-    }
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    max-width: 640px; margin: 24px auto; padding: 0 16px; color: var(--fg);
-    background: var(--bg);
-  }
-  h1 { font-size: 20px; margin: 0 0 4px; }
-  h2 { font-size: 15px; margin: 28px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--border-soft); }
-  p.sub { color: var(--muted); font-size: 13px; margin: 0 0 16px; line-height: 1.4; }
-  .row { display: flex; gap: 6px; margin-bottom: 12px; }
-  .row.wrap { flex-wrap: wrap; align-items: center; }
-  .field { display: flex; flex-direction: column; gap: 4px; min-width: 120px; }
-  .field label { font-size: 11px; color: var(--muted); }
-  input[type=text], input[type=number], select, textarea {
-    padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px; font-size: 13px;
-    background: var(--bg); color: var(--fg); font-family: inherit;
-  }
-  input[type=text] { flex: 1; }
-  textarea { width: 100%; box-sizing: border-box; min-height: 80px; font-family: ui-monospace, Consolas, monospace; }
-  button {
-    padding: 6px 12px; border: 1px solid var(--border); background: var(--bg); color: var(--fg);
-    border-radius: 4px; cursor: pointer; font-size: 13px;
-  }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  button.primary { background: var(--accent); color: white; border-color: var(--accent); }
-  button:hover { background: var(--subtle); }
-  button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-  button.danger { color: var(--error); border-color: var(--error); }
-  button.danger:hover { background: var(--error); color: white; }
-  ul.list { list-style: none; padding: 0; margin: 0; border: 1px solid var(--border-soft); border-radius: 4px; }
-  ul.list li { padding: 8px 12px; border-bottom: 1px solid var(--border-soft); }
-  ul.list li:last-child { border-bottom: none; }
-  .domain-row { display: flex; align-items: center; gap: 8px; }
-  .domain-row .domain { flex: 1; font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
-  .badge { font-size: 11px; color: var(--success); background: var(--success-bg); padding: 2px 8px; border-radius: 10px; }
-  .small { padding: 2px 8px; font-size: 12px; }
-  .preview {
-    font-family: ui-monospace, Consolas, monospace; padding: 8px; background: var(--subtle);
-    border-radius: 4px; font-size: 13px; word-break: break-all;
-  }
-  .status { font-size: 13px; color: var(--success); min-height: 18px; margin-top: 10px; }
-  .status.error { color: var(--error); }
-  .empty { color: var(--muted); font-size: 13px; text-align: center; padding: 16px; }
-  details.format-edit { margin-top: 6px; }
-  details.format-edit summary { cursor: pointer; font-size: 12px; color: var(--muted); }
-  details.format-edit[open] summary { margin-bottom: 8px; }
-  .history-item { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: start; }
-  .history-meta { font-size: 11px; color: var(--muted); }
-  .history-email { font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
-  .history-note { width: 100%; box-sizing: border-box; margin-top: 4px; }
-  .history-actions { display: flex; gap: 4px; }
-  .toolbar { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
-  .toolbar input { flex: 1; }
-  .footer-link { font-size: 12px; color: var(--muted); margin-top: 24px; text-align: center; }
-  .footer-link a { color: var(--accent); }
-</style>
-</head>
-<body>
-  <h1>Email Alias Generator</h1>
-  <p class="sub">Local-first alias generator. Nothing is sent to any server.</p>
+  <head>
+    <meta charset="utf-8" />
+    <title>Email Alias Generator &mdash; Settings</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #222;
+        --muted: #666;
+        --subtle: #f5f5f7;
+        --border: #ccc;
+        --border-soft: #e0e0e0;
+        --accent: #1a73e8;
+        --accent-hover: #1666c8;
+        --success: #137333;
+        --success-bg: #e6f4ea;
+        --error: #c5221f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1f1f1f;
+          --fg: #e8eaed;
+          --muted: #9aa0a6;
+          --subtle: #2a2a2a;
+          --border: #444;
+          --border-soft: #333;
+          --accent: #8ab4f8;
+          --accent-hover: #aecbfa;
+          --success: #81c995;
+          --success-bg: #1e3a24;
+          --error: #f28b82;
+        }
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        max-width: 640px;
+        margin: 24px auto;
+        padding: 0 16px;
+        color: var(--fg);
+        background: var(--bg);
+      }
+      h1 {
+        font-size: 20px;
+        margin: 0 0 4px;
+      }
+      h2 {
+        font-size: 15px;
+        margin: 28px 0 8px;
+        padding-bottom: 4px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      p.sub {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 0 0 16px;
+        line-height: 1.4;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 12px;
+      }
+      .row.wrap {
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        min-width: 120px;
+      }
+      .field label {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      input[type="text"],
+      input[type="number"],
+      select,
+      textarea {
+        padding: 6px 8px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        font-size: 13px;
+        background: var(--bg);
+        color: var(--fg);
+        font-family: inherit;
+      }
+      input[type="text"] {
+        flex: 1;
+      }
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        min-height: 80px;
+        font-family: ui-monospace, Consolas, monospace;
+      }
+      button {
+        padding: 6px 12px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--fg);
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      button.primary {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+      }
+      button:hover {
+        background: var(--subtle);
+      }
+      button.primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+      button.danger {
+        color: var(--error);
+        border-color: var(--error);
+      }
+      button.danger:hover {
+        background: var(--error);
+        color: white;
+      }
+      ul.list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        border: 1px solid var(--border-soft);
+        border-radius: 4px;
+      }
+      ul.list li {
+        padding: 8px 12px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      ul.list li:last-child {
+        border-bottom: none;
+      }
+      .domain-row {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .domain-row .domain {
+        flex: 1;
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 13px;
+        word-break: break-all;
+      }
+      .badge {
+        font-size: 11px;
+        color: var(--success);
+        background: var(--success-bg);
+        padding: 2px 8px;
+        border-radius: 10px;
+      }
+      .small {
+        padding: 2px 8px;
+        font-size: 12px;
+      }
+      .preview {
+        font-family: ui-monospace, Consolas, monospace;
+        padding: 8px;
+        background: var(--subtle);
+        border-radius: 4px;
+        font-size: 13px;
+        word-break: break-all;
+      }
+      .status {
+        font-size: 13px;
+        color: var(--success);
+        min-height: 18px;
+        margin-top: 10px;
+      }
+      .status.error {
+        color: var(--error);
+      }
+      .empty {
+        color: var(--muted);
+        font-size: 13px;
+        text-align: center;
+        padding: 16px;
+      }
+      details.format-edit {
+        margin-top: 6px;
+      }
+      details.format-edit summary {
+        cursor: pointer;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      details.format-edit[open] summary {
+        margin-bottom: 8px;
+      }
+      .history-item {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px;
+        align-items: start;
+      }
+      .history-meta {
+        font-size: 11px;
+        color: var(--muted);
+      }
+      .history-email {
+        font-family: ui-monospace, Consolas, monospace;
+        font-size: 13px;
+        word-break: break-all;
+      }
+      .history-note {
+        width: 100%;
+        box-sizing: border-box;
+        margin-top: 4px;
+      }
+      .history-actions {
+        display: flex;
+        gap: 4px;
+      }
+      .toolbar {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+      .toolbar input {
+        flex: 1;
+      }
+      .footer-link {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 24px;
+        text-align: center;
+      }
+      .footer-link a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Email Alias Generator</h1>
+    <p class="sub">Local-first alias generator. Nothing is sent to any server.</p>
 
-  <h2>Default format</h2>
-  <p class="sub">Used when a domain doesn't define its own format.</p>
-  <div class="row wrap" id="default-format-controls"></div>
-  <div class="preview" id="default-preview">&hellip;</div>
+    <h2>Default format</h2>
+    <p class="sub">Used when a domain doesn't define its own format.</p>
+    <div class="row wrap" id="default-format-controls"></div>
+    <div class="preview" id="default-preview">&hellip;</div>
 
-  <h2>Alias domains</h2>
-  <p class="sub">
-    Add a catch-all domain (e.g. <code>mydomain.com</code>) or a plus-addressing source
-    (e.g. <code>me@gmail.com</code>). Each domain can override the default format.
-  </p>
-  <div class="row">
-    <input id="newdomain" type="text" placeholder="mydomain.com  or  me@gmail.com" autocomplete="off" spellcheck="false">
-    <button id="add-domain" class="primary">Add</button>
-  </div>
-  <ul id="domains-list" class="list"></ul>
-
-  <h2>Site name overrides</h2>
-  <p class="sub">Map a long hostname to a shorter slug, e.g. <code>news.ycombinator.com &rarr; hn</code>.</p>
-  <div class="row">
-    <input id="override-host" type="text" placeholder="example.com" autocomplete="off" spellcheck="false" style="flex: 2">
-    <input id="override-slug" type="text" placeholder="short" autocomplete="off" spellcheck="false" style="flex: 1">
-    <button id="add-override" class="primary">Add</button>
-  </div>
-  <ul id="overrides-list" class="list"></ul>
-
-  <h2>History</h2>
-  <p class="sub">Generated aliases are remembered locally so you can find which one you gave to which site.</p>
-  <div class="toolbar">
-    <input id="history-search" type="text" placeholder="Search by site, email, or note">
-    <button id="history-export-json" class="small">Export JSON</button>
-    <button id="history-export-csv" class="small">Export CSV</button>
-    <button id="history-clear" class="small danger">Clear all</button>
-  </div>
-  <div class="row wrap">
-    <div class="field">
-      <label for="history-max">Max entries (0 = disable)</label>
-      <input id="history-max" type="number" min="0" max="100000" step="1" style="width: 100px">
+    <h2>Alias domains</h2>
+    <p class="sub">
+      Add a catch-all domain (e.g. <code>mydomain.com</code>) or a plus-addressing source (e.g.
+      <code>me@gmail.com</code>). Each domain can override the default format.
+    </p>
+    <div class="row">
+      <input
+        id="newdomain"
+        type="text"
+        placeholder="mydomain.com  or  me@gmail.com"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="add-domain" class="primary">Add</button>
     </div>
-  </div>
-  <ul id="history-list" class="list"></ul>
+    <ul id="domains-list" class="list"></ul>
 
-  <h2>Backup</h2>
-  <p class="sub">Move your settings and history between machines without cloud sync.</p>
-  <div class="row">
-    <button id="export-all" class="primary">Export everything</button>
-    <button id="import-all">Import from file&hellip;</button>
-    <input id="import-file" type="file" accept="application/json" hidden>
-  </div>
+    <h2>Site name overrides</h2>
+    <p class="sub">
+      Map a long hostname to a shorter slug, e.g. <code>news.ycombinator.com &rarr; hn</code>.
+    </p>
+    <div class="row">
+      <input
+        id="override-host"
+        type="text"
+        placeholder="example.com"
+        autocomplete="off"
+        spellcheck="false"
+        style="flex: 2"
+      />
+      <input
+        id="override-slug"
+        type="text"
+        placeholder="short"
+        autocomplete="off"
+        spellcheck="false"
+        style="flex: 1"
+      />
+      <button id="add-override" class="primary">Add</button>
+    </div>
+    <ul id="overrides-list" class="list"></ul>
 
-  <div class="status" id="status" aria-live="polite"></div>
+    <h2>History</h2>
+    <p class="sub">
+      Generated aliases are remembered locally so you can find which one you gave to which site.
+    </p>
+    <div class="toolbar">
+      <input id="history-search" type="text" placeholder="Search by site, email, or note" />
+      <button id="history-export-json" class="small">Export JSON</button>
+      <button id="history-export-csv" class="small">Export CSV</button>
+      <button id="history-clear" class="small danger">Clear all</button>
+    </div>
+    <div class="row wrap">
+      <div class="field">
+        <label for="history-max">Max entries (0 = disable)</label>
+        <input id="history-max" type="number" min="0" max="100000" step="1" style="width: 100px" />
+      </div>
+    </div>
+    <ul id="history-list" class="list"></ul>
 
-  <p class="footer-link">
-    Keyboard shortcut: configure in your browser's extension shortcuts page.
-  </p>
+    <h2>Backup</h2>
+    <p class="sub">Move your settings and history between machines without cloud sync.</p>
+    <div class="row">
+      <button id="export-all" class="primary">Export everything</button>
+      <button id="import-all">Import from file&hellip;</button>
+      <input id="import-file" type="file" accept="application/json" hidden />
+    </div>
 
-  <script type="module" src="options.js"></script>
-</body>
+    <div class="status" id="status" aria-live="polite"></div>
+
+    <p class="footer-link">
+      Keyboard shortcut: configure in your browser's extension shortcuts page.
+    </p>
+
+    <script type="module" src="options.js"></script>
+  </body>
 </html>

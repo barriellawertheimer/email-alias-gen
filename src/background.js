@@ -78,12 +78,15 @@ async function generateAndOverlay(tab) {
   const hostname = tab.url ? new URL(tab.url).hostname : "";
   const site = hostname ? siteForHostname(hostname, state.siteOverrides) : "site";
 
-  const domainEntry = state.domains.find((d) => d.value === state.defaultDomain) || state.domains[0];
+  const domainEntry =
+    state.domains.find((d) => d.value === state.defaultDomain) || state.domains[0];
   const fmt = resolveFormat(state, domainEntry.value);
   const suffix = buildSuffix(fmt.suffix);
   const counter = readCounter(state, site, domainEntry.value);
   const generated = buildAlias(site, domainEntry, fmt, suffix, { counter });
-  const reuse = findHistoryForSite(state, site).slice(0, 5).map((e) => ({ email: e.email }));
+  const reuse = findHistoryForSite(state, site)
+    .slice(0, 5)
+    .map((e) => ({ email: e.email }));
 
   const hasScripting = await chrome.permissions.contains({ permissions: ["scripting"] });
   if (!hasScripting) {

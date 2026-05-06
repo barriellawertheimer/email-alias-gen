@@ -2,19 +2,104 @@
 // Safe to import from popup, background, and content contexts.
 
 const WORDS = [
-  "amber", "azure", "basil", "blaze", "brisk", "cedar", "clay", "cliff",
-  "coral", "cove", "crisp", "dawn", "delta", "drift", "ember", "fable",
-  "fern", "flint", "frost", "glade", "glow", "grove", "harbor", "haven",
-  "hazel", "ivory", "juno", "koda", "lake", "lark", "linen", "lumen",
-  "lupin", "lyric", "marsh", "mesa", "mint", "mist", "moss", "nimbus",
-  "north", "oak", "ocean", "onyx", "opal", "orbit", "otter", "pebble",
-  "pine", "plume", "polar", "quartz", "quill", "raven", "reef", "river",
-  "rune", "sable", "salt", "sand", "sage", "shore", "silk", "sky",
-  "slate", "snow", "solar", "spark", "spire", "spruce", "stone", "storm",
-  "stream", "sun", "swift", "tarn", "teal", "thistle", "thorn", "tide",
-  "tiger", "topaz", "trail", "vale", "verge", "vine", "violet", "vortex",
-  "willow", "wind", "wing", "winter", "wisp", "wolf", "wren", "yarrow",
-  "zenith", "zephyr",
+  "amber",
+  "azure",
+  "basil",
+  "blaze",
+  "brisk",
+  "cedar",
+  "clay",
+  "cliff",
+  "coral",
+  "cove",
+  "crisp",
+  "dawn",
+  "delta",
+  "drift",
+  "ember",
+  "fable",
+  "fern",
+  "flint",
+  "frost",
+  "glade",
+  "glow",
+  "grove",
+  "harbor",
+  "haven",
+  "hazel",
+  "ivory",
+  "juno",
+  "koda",
+  "lake",
+  "lark",
+  "linen",
+  "lumen",
+  "lupin",
+  "lyric",
+  "marsh",
+  "mesa",
+  "mint",
+  "mist",
+  "moss",
+  "nimbus",
+  "north",
+  "oak",
+  "ocean",
+  "onyx",
+  "opal",
+  "orbit",
+  "otter",
+  "pebble",
+  "pine",
+  "plume",
+  "polar",
+  "quartz",
+  "quill",
+  "raven",
+  "reef",
+  "river",
+  "rune",
+  "sable",
+  "salt",
+  "sand",
+  "sage",
+  "shore",
+  "silk",
+  "sky",
+  "slate",
+  "snow",
+  "solar",
+  "spark",
+  "spire",
+  "spruce",
+  "stone",
+  "storm",
+  "stream",
+  "sun",
+  "swift",
+  "tarn",
+  "teal",
+  "thistle",
+  "thorn",
+  "tide",
+  "tiger",
+  "topaz",
+  "trail",
+  "vale",
+  "verge",
+  "vine",
+  "violet",
+  "vortex",
+  "willow",
+  "wind",
+  "wing",
+  "winter",
+  "wisp",
+  "wolf",
+  "wren",
+  "yarrow",
+  "zenith",
+  "zephyr",
 ];
 
 // Rejection sampling — uniformly distributed digit 0..9.
@@ -77,7 +162,9 @@ export function buildSuffix(suffixCfg) {
 
 // Slugify a site name candidate down to safe local-part characters.
 export function sanitizeSite(raw) {
-  const cleaned = String(raw || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const cleaned = String(raw || "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
   return cleaned || "site";
 }
 
@@ -89,8 +176,15 @@ function sanitizeLocalPart(s) {
 
 // Token list for the options UI / docs.
 export const TEMPLATE_TOKENS = [
-  "{site}", "{yyyy}", "{yy}", "{mm}", "{dd}",
-  "{rand:N}", "{hex:N}", "{word}", "{counter}",
+  "{site}",
+  "{yyyy}",
+  "{yy}",
+  "{mm}",
+  "{dd}",
+  "{rand:N}",
+  "{hex:N}",
+  "{word}",
+  "{counter}",
 ];
 
 // Render a template string into a local-part. Pure aside from crypto random.
@@ -115,16 +209,26 @@ export function renderTemplate(template, ctx) {
   return String(template).replace(/\{([a-z]+)(?::(\d+))?\}/gi, (match, name, n) => {
     const len = Math.max(1, Math.min(32, Number(n) || 4));
     switch (name.toLowerCase()) {
-      case "site":    return site;
-      case "yyyy":    return yyyy;
-      case "yy":      return yyyy.slice(-2);
-      case "mm":      return mm;
-      case "dd":      return dd;
-      case "rand":    return randomDigits(len);
-      case "hex":     return randomHex(len);
-      case "word":    return randomWord();
-      case "counter": return counter;
-      default:        return match;
+      case "site":
+        return site;
+      case "yyyy":
+        return yyyy;
+      case "yy":
+        return yyyy.slice(-2);
+      case "mm":
+        return mm;
+      case "dd":
+        return dd;
+      case "rand":
+        return randomDigits(len);
+      case "hex":
+        return randomHex(len);
+      case "word":
+        return randomWord();
+      case "counter":
+        return counter;
+      default:
+        return match;
     }
   });
 }
@@ -140,7 +244,9 @@ export function renderTemplate(template, ctx) {
 export function buildAlias(siteRaw, domainEntry, format, suffix, ctx) {
   let local;
   if (format?.template) {
-    local = sanitizeLocalPart(renderTemplate(format.template, { site: siteRaw, counter: ctx?.counter }));
+    local = sanitizeLocalPart(
+      renderTemplate(format.template, { site: siteRaw, counter: ctx?.counter }),
+    );
     if (!local) local = sanitizeSite(siteRaw);
   } else {
     const site = sanitizeSite(siteRaw);

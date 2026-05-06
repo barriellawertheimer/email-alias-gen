@@ -109,19 +109,29 @@ function buildFormatEditor(format, onChange) {
   const wrap = document.createElement("div");
   wrap.className = "row wrap";
 
-  const sepField = makeSelect("Separator", [
-    ["", "(none)"],
-    [".", "."],
-    ["-", "-"],
-    ["_", "_"],
-  ], format.separator, (v) => onChange({ ...format, separator: v }));
+  const sepField = makeSelect(
+    "Separator",
+    [
+      ["", "(none)"],
+      [".", "."],
+      ["-", "-"],
+      ["_", "_"],
+    ],
+    format.separator,
+    (v) => onChange({ ...format, separator: v }),
+  );
 
-  const suffixKindField = makeSelect("Suffix", [
-    ["digits", "digits"],
-    ["hex", "hex"],
-    ["words", "word"],
-    ["none", "none"],
-  ], format.suffix.kind, (v) => onChange({ ...format, suffix: { ...format.suffix, kind: v } }));
+  const suffixKindField = makeSelect(
+    "Suffix",
+    [
+      ["digits", "digits"],
+      ["hex", "hex"],
+      ["words", "word"],
+      ["none", "none"],
+    ],
+    format.suffix.kind,
+    (v) => onChange({ ...format, suffix: { ...format.suffix, kind: v } }),
+  );
 
   const lenField = makeNumber("Length", format.suffix.length, 3, 8, (v) =>
     onChange({ ...format, suffix: { ...format.suffix, length: v } }),
@@ -130,10 +140,15 @@ function buildFormatEditor(format, onChange) {
     lenField.querySelector("input").disabled = true;
   }
 
-  const orderField = makeSelect("Order", [
-    ["site-suffix", "site first"],
-    ["suffix-site", "suffix first"],
-  ], format.order, (v) => onChange({ ...format, order: v }));
+  const orderField = makeSelect(
+    "Order",
+    [
+      ["site-suffix", "site first"],
+      ["suffix-site", "suffix first"],
+    ],
+    format.order,
+    (v) => onChange({ ...format, order: v }),
+  );
 
   const plusField = makeCheckbox("Plus-addressing", format.plusAddressing, (v) =>
     onChange({ ...format, plusAddressing: v }),
@@ -383,8 +398,14 @@ function renderOverrides() {
 }
 
 els.addOverride.addEventListener("click", async () => {
-  const host = String(els.overrideHost.value || "").trim().toLowerCase().replace(/^www\./, "");
-  const slug = String(els.overrideSlug.value || "").trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const host = String(els.overrideHost.value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/^www\./, "");
+  const slug = String(els.overrideSlug.value || "")
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, "");
   if (!host || !slug) {
     flash("Both fields are required.", true);
     return;
@@ -402,10 +423,11 @@ els.addOverride.addEventListener("click", async () => {
 function filteredHistory() {
   const q = els.historySearch.value.trim().toLowerCase();
   if (!q) return state.history;
-  return state.history.filter((e) =>
-    e.email.toLowerCase().includes(q) ||
-    e.site.toLowerCase().includes(q) ||
-    (e.note || "").toLowerCase().includes(q),
+  return state.history.filter(
+    (e) =>
+      e.email.toLowerCase().includes(q) ||
+      e.site.toLowerCase().includes(q) ||
+      (e.note || "").toLowerCase().includes(q),
   );
 }
 
@@ -415,9 +437,7 @@ function renderHistory() {
   if (!items.length) {
     const li = document.createElement("li");
     li.className = "empty";
-    li.textContent = state.history.length
-      ? "No matches."
-      : "No aliases generated yet.";
+    li.textContent = state.history.length ? "No matches." : "No aliases generated yet.";
     els.historyList.appendChild(li);
     return;
   }
@@ -516,8 +536,9 @@ els.historyExportCsv.addEventListener("click", () => {
   const esc = (s) => `"${String(s ?? "").replace(/"/g, '""')}"`;
   const lines = ["timestamp,site,domain,email,note"];
   for (const e of state.history) {
-    lines.push([new Date(e.ts).toISOString(), e.site, e.domain, e.email, e.note]
-      .map(esc).join(","));
+    lines.push(
+      [new Date(e.ts).toISOString(), e.site, e.domain, e.email, e.note].map(esc).join(","),
+    );
   }
   downloadFile(
     `alias-history-${new Date().toISOString().slice(0, 10)}.csv`,

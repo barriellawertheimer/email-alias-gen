@@ -76,8 +76,7 @@ function renderReuse() {
     return;
   }
   els.reuse.hidden = false;
-  els.reuseHead.textContent =
-    `You already have ${matches.length} alias${matches.length === 1 ? "" : "es"} for "${els.site.value}"`;
+  els.reuseHead.textContent = `You already have ${matches.length} alias${matches.length === 1 ? "" : "es"} for "${els.site.value}"`;
   els.reuseList.replaceChildren();
   for (const item of matches) {
     els.reuseList.appendChild(buildReuseRow(item));
@@ -177,7 +176,9 @@ async function recordHistory() {
 }
 
 async function autofillOnPage(email) {
-  const granted = await chrome.permissions.request({ permissions: ["scripting"] }).catch(() => false);
+  const granted = await chrome.permissions
+    .request({ permissions: ["scripting"] })
+    .catch(() => false);
   if (!granted) {
     flash("Permission needed for autofill", true);
     return { ok: false };

@@ -1,120 +1,231 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<title>Email Alias Generator</title>
-<style>
-  :root {
-    --bg: #ffffff;
-    --fg: #222;
-    --muted: #666;
-    --subtle: #f5f5f7;
-    --border: #ccc;
-    --border-soft: #e0e0e0;
-    --accent: #1a73e8;
-    --accent-hover: #1666c8;
-    --success: #137333;
-    --error: #c5221f;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #1f1f1f;
-      --fg: #e8eaed;
-      --muted: #9aa0a6;
-      --subtle: #2a2a2a;
-      --border: #444;
-      --border-soft: #333;
-      --accent: #8ab4f8;
-      --accent-hover: #aecbfa;
-      --success: #81c995;
-      --error: #f28b82;
-    }
-  }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    width: 320px;
-    padding: 12px;
-    margin: 0;
-    background: var(--bg);
-    color: var(--fg);
-  }
-  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-  h1 { font-size: 13px; margin: 0; color: var(--muted); font-weight: 600; }
-  label { font-size: 11px; color: var(--muted); display: block; margin-bottom: 3px; }
-  .row { display: flex; gap: 6px; margin-bottom: 8px; }
-  input[type=text], select {
-    flex: 1; padding: 6px 8px; border: 1px solid var(--border); border-radius: 4px;
-    font-size: 13px; font-family: inherit; box-sizing: border-box;
-    background: var(--bg); color: var(--fg);
-  }
-  select { width: 100%; margin-bottom: 8px; }
-  .email {
-    font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-    font-size: 14px; padding: 8px; background: var(--subtle); color: var(--fg);
-    border-radius: 4px; margin-bottom: 8px; word-break: break-all; user-select: all;
-  }
-  button {
-    padding: 6px 10px; border: 1px solid var(--border); background: var(--bg); color: var(--fg);
-    border-radius: 4px; cursor: pointer; font-size: 13px;
-  }
-  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
-  button.primary { background: var(--accent); color: white; border-color: var(--accent); }
-  button:hover { background: var(--subtle); }
-  button.primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
-  .iconbtn { background: none; border: none; font-size: 16px; cursor: pointer; padding: 2px 6px; color: var(--muted); }
-  .iconbtn:hover { color: var(--accent); background: var(--subtle); border-radius: 4px; }
-  .actions { display: flex; gap: 6px; margin-bottom: 4px; }
-  .actions button { flex: 1; }
-  .status { font-size: 12px; color: var(--success); min-height: 16px; margin-top: 4px; }
-  .status.error { color: var(--error); }
-  .empty { font-size: 12px; color: var(--muted); padding: 8px 0; line-height: 1.4; }
-  .empty button { margin-top: 6px; }
-  .reuse { border: 1px solid var(--border-soft); border-radius: 4px; margin-bottom: 10px; }
-  .reuse-head { font-size: 11px; color: var(--muted); padding: 6px 8px; border-bottom: 1px solid var(--border-soft); }
-  .reuse-list { max-height: 110px; overflow-y: auto; }
-  .reuse-item {
-    display: flex; align-items: center; gap: 4px; padding: 4px 8px;
-    border-bottom: 1px solid var(--border-soft);
-  }
-  .reuse-item:last-child { border-bottom: none; }
-  .reuse-email {
-    flex: 1; font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
-    font-size: 12px; word-break: break-all; user-select: all;
-  }
-  .reuse-item button { padding: 2px 6px; font-size: 11px; }
-</style>
-</head>
-<body>
-  <div class="header">
-    <h1>Email Alias Generator</h1>
-    <button id="settings" class="iconbtn" title="Settings" aria-label="Open settings">&#x2699;</button>
-  </div>
-
-  <div id="empty" class="empty" hidden>
-    No alias domains configured yet. Add at least one catch-all or plus-addressed domain to get started.
-    <div><button id="open-settings" class="primary">Open settings</button></div>
-  </div>
-
-  <div id="main" hidden>
-    <div id="reuse" class="reuse" hidden>
-      <div class="reuse-head" id="reuse-head"></div>
-      <div class="reuse-list" id="reuse-list"></div>
+  <head>
+    <meta charset="utf-8" />
+    <title>Email Alias Generator</title>
+    <style>
+      :root {
+        --bg: #ffffff;
+        --fg: #222;
+        --muted: #666;
+        --subtle: #f5f5f7;
+        --border: #ccc;
+        --border-soft: #e0e0e0;
+        --accent: #1a73e8;
+        --accent-hover: #1666c8;
+        --success: #137333;
+        --error: #c5221f;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #1f1f1f;
+          --fg: #e8eaed;
+          --muted: #9aa0a6;
+          --subtle: #2a2a2a;
+          --border: #444;
+          --border-soft: #333;
+          --accent: #8ab4f8;
+          --accent-hover: #aecbfa;
+          --success: #81c995;
+          --error: #f28b82;
+        }
+      }
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        width: 320px;
+        padding: 12px;
+        margin: 0;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+      }
+      h1 {
+        font-size: 13px;
+        margin: 0;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      label {
+        font-size: 11px;
+        color: var(--muted);
+        display: block;
+        margin-bottom: 3px;
+      }
+      .row {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 8px;
+      }
+      input[type="text"],
+      select {
+        flex: 1;
+        padding: 6px 8px;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        font-size: 13px;
+        font-family: inherit;
+        box-sizing: border-box;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      select {
+        width: 100%;
+        margin-bottom: 8px;
+      }
+      .email {
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 14px;
+        padding: 8px;
+        background: var(--subtle);
+        color: var(--fg);
+        border-radius: 4px;
+        margin-bottom: 8px;
+        word-break: break-all;
+        user-select: all;
+      }
+      button {
+        padding: 6px 10px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--fg);
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 13px;
+      }
+      button:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 1px;
+      }
+      button.primary {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+      }
+      button:hover {
+        background: var(--subtle);
+      }
+      button.primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+      }
+      .iconbtn {
+        background: none;
+        border: none;
+        font-size: 16px;
+        cursor: pointer;
+        padding: 2px 6px;
+        color: var(--muted);
+      }
+      .iconbtn:hover {
+        color: var(--accent);
+        background: var(--subtle);
+        border-radius: 4px;
+      }
+      .actions {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 4px;
+      }
+      .actions button {
+        flex: 1;
+      }
+      .status {
+        font-size: 12px;
+        color: var(--success);
+        min-height: 16px;
+        margin-top: 4px;
+      }
+      .status.error {
+        color: var(--error);
+      }
+      .empty {
+        font-size: 12px;
+        color: var(--muted);
+        padding: 8px 0;
+        line-height: 1.4;
+      }
+      .empty button {
+        margin-top: 6px;
+      }
+      .reuse {
+        border: 1px solid var(--border-soft);
+        border-radius: 4px;
+        margin-bottom: 10px;
+      }
+      .reuse-head {
+        font-size: 11px;
+        color: var(--muted);
+        padding: 6px 8px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .reuse-list {
+        max-height: 110px;
+        overflow-y: auto;
+      }
+      .reuse-item {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        padding: 4px 8px;
+        border-bottom: 1px solid var(--border-soft);
+      }
+      .reuse-item:last-child {
+        border-bottom: none;
+      }
+      .reuse-email {
+        flex: 1;
+        font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+        font-size: 12px;
+        word-break: break-all;
+        user-select: all;
+      }
+      .reuse-item button {
+        padding: 2px 6px;
+        font-size: 11px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>Email Alias Generator</h1>
+      <button id="settings" class="iconbtn" title="Settings" aria-label="Open settings">
+        &#x2699;
+      </button>
     </div>
-    <label for="site">Site name</label>
-    <div class="row">
-      <input id="site" type="text" autocomplete="off" spellcheck="false">
-      <button id="regen" title="New random suffix" aria-label="Regenerate suffix">&#x21bb;</button>
-    </div>
-    <label for="domain">Domain</label>
-    <select id="domain"></select>
-    <div class="email" id="email" aria-live="polite">&hellip;</div>
-    <div class="actions">
-      <button id="copy" class="primary">Copy</button>
-      <button id="use" title="Fill the email field on the current page">Use on page</button>
-    </div>
-    <div class="status" id="status" aria-live="polite"></div>
-  </div>
 
-  <script type="module" src="popup.js"></script>
-</body>
+    <div id="empty" class="empty" hidden>
+      No alias domains configured yet. Add at least one catch-all or plus-addressed domain to get
+      started.
+      <div><button id="open-settings" class="primary">Open settings</button></div>
+    </div>
+
+    <div id="main" hidden>
+      <div id="reuse" class="reuse" hidden>
+        <div class="reuse-head" id="reuse-head"></div>
+        <div class="reuse-list" id="reuse-list"></div>
+      </div>
+      <label for="site">Site name</label>
+      <div class="row">
+        <input id="site" type="text" autocomplete="off" spellcheck="false" />
+        <button id="regen" title="New random suffix" aria-label="Regenerate suffix">
+          &#x21bb;
+        </button>
+      </div>
+      <label for="domain">Domain</label>
+      <select id="domain"></select>
+      <div class="email" id="email" aria-live="polite">&hellip;</div>
+      <div class="actions">
+        <button id="copy" class="primary">Copy</button>
+        <button id="use" title="Fill the email field on the current page">Use on page</button>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+    </div>
+
+    <script type="module" src="popup.js"></script>
+  </body>
 </html>

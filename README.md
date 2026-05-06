@@ -4,15 +4,15 @@ A small browser extension that generates disposable alias emails from the curren
 
 It pairs naturally with **any** email setup that supports catch-all routing or plus-addressing:
 
-| You use… | How it works |
-|---|---|
-| **SimpleLogin** with a custom domain (catch-all on) | Generated alias `amazon.74302@yourdomain.com` is delivered to your real inbox via SimpleLogin |
-| **AnonAddy / addy.io** custom domain (catch-all on) | Same — anything `*@yourdomain` is forwarded |
-| **Proton Pass** custom domain (catch-all on) | Same |
-| **Apple iCloud Mail** with a custom domain (catch-all on) | Same |
-| **Fastmail** Masked Email or catch-all on a Fastmail domain | Same |
-| **Self-hosted** (Mailcow, Mailu, Postfix `+` alias, etc.) | Same |
-| **Gmail / Outlook / Proton without a custom domain** | Use **plus-addressing** mode — generates `you+amazon.74302@gmail.com` |
+| You use…                                                    | How it works                                                                                  |
+| ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| **SimpleLogin** with a custom domain (catch-all on)         | Generated alias `amazon.74302@yourdomain.com` is delivered to your real inbox via SimpleLogin |
+| **AnonAddy / addy.io** custom domain (catch-all on)         | Same — anything `*@yourdomain` is forwarded                                                   |
+| **Proton Pass** custom domain (catch-all on)                | Same                                                                                          |
+| **Apple iCloud Mail** with a custom domain (catch-all on)   | Same                                                                                          |
+| **Fastmail** Masked Email or catch-all on a Fastmail domain | Same                                                                                          |
+| **Self-hosted** (Mailcow, Mailu, Postfix `+` alias, etc.)   | Same                                                                                          |
+| **Gmail / Outlook / Proton without a custom domain**        | Use **plus-addressing** mode — generates `you+amazon.74302@gmail.com`                         |
 
 Everything is generated client-side. The extension never makes a network request, never registers anything with a third party, and stores all data in `chrome.storage.local`. See [PRIVACY.md](PRIVACY.md).
 

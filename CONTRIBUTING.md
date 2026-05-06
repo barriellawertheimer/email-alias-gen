@@ -51,7 +51,7 @@ alias_email_gen/
 - Vanilla ES2023 modules. No frameworks, no TypeScript, no JSX.
 - Prettier (`npm run format`) for formatting.
 - ESLint (`npm run lint`) for correctness.
-- Default to **no comments**. Only add one when the *why* is non-obvious.
+- Default to **no comments**. Only add one when the _why_ is non-obvious.
 - Don't add features beyond what the task requires. Three similar lines beat a premature abstraction.
 - Stay local-first. Anything that would make a network request, require an API key, or send telemetry is out of scope for this project — open an issue first to discuss.
 

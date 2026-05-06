@@ -45,11 +45,20 @@ export function describeFormat(f) {
   const sep = fmt.separator || "(none)";
   let suffix;
   switch (fmt.suffix.kind) {
-    case "digits": suffix = `${fmt.suffix.length} digits`; break;
-    case "hex":    suffix = `${fmt.suffix.length} hex`; break;
-    case "words":  suffix = "random word"; break;
-    case "none":   suffix = "no suffix"; break;
-    default:       suffix = fmt.suffix.kind;
+    case "digits":
+      suffix = `${fmt.suffix.length} digits`;
+      break;
+    case "hex":
+      suffix = `${fmt.suffix.length} hex`;
+      break;
+    case "words":
+      suffix = "random word";
+      break;
+    case "none":
+      suffix = "no suffix";
+      break;
+    default:
+      suffix = fmt.suffix.kind;
   }
   const order = fmt.order === "suffix-site" ? "suffix first" : "site first";
   const plus = fmt.plusAddressing ? ", plus-addressed" : "";

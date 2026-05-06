@@ -1,0 +1,22 @@
+{
+  "name": "alias-email-gen",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Browser extension that generates disposable alias emails from the current tab. Local-first.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint src/ && web-ext lint -s . --ignore-files=node_modules/** package.json package-lock.json README.md CONTRIBUTING.md CODE_OF_CONDUCT.md PRIVACY.md CHANGELOG.md LICENSE .eslintrc.json .prettierrc .editorconfig .gitignore .github/** scripts/**",
+    "format": "prettier --write \"src/**/*.{js,html,css}\" \"*.json\" \"*.md\"",
+    "format:check": "prettier --check \"src/**/*.{js,html,css}\" \"*.json\" \"*.md\"",
+    "build:icons": "node scripts/build-icons.mjs",
+    "package": "web-ext build -s . -a web-ext-artifacts/ --overwrite-dest --ignore-files=node_modules/** package.json package-lock.json README.md CONTRIBUTING.md CODE_OF_CONDUCT.md PRIVACY.md CHANGELOG.md .eslintrc.json .prettierrc .editorconfig .gitignore .github/** scripts/**",
+    "dev:firefox": "web-ext run -s . --ignore-files=node_modules/** package.json package-lock.json"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.0.0",
+    "web-ext": "^10.1.0"
+  }
+}

@@ -2,14 +2,13 @@ import {
   loadState,
   saveState,
   patchState,
-  addHistoryEntry,
   deleteHistoryEntry,
   updateHistoryNote,
   clearHistory,
   serializeState,
   importStateFromJSON,
 } from "./lib/storage.js";
-import { DEFAULT_FORMAT, normalizeFormat } from "./lib/format.js";
+import { normalizeFormat } from "./lib/format.js";
 import { buildAlias, buildSuffix, TEMPLATE_TOKENS } from "./lib/generate.js";
 import { isValidDomainValue, normalizeDomainValue } from "./lib/site.js";
 
